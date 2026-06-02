@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONYX CRM - Sistema Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff66;
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --text-light: #cccccc;
+            --text-white: #ffffff;
+            --danger: #ff3366;
+            --warning: #ffaa00;
+            --success: #00ff66;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* ========== AUTENTICAÇÃO ========== */
+        .auth-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a3a1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.1;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .auth-left::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.08;
+            bottom: -80px;
+            left: -80px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .auth-branding {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .auth-logo {
+            font-size: 64px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 255, 102, 0.5);
+            letter-spacing: 3px;
+        }
+
+        .auth-tagline {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            opacity: 0.9;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: #0f0f0f;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #888888;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: var(--text-white);
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #00dd55 100%);
+            color: #000000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .error {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            border: 1px solid #ff3366;
+        }
+
+        .success {
+            background: rgba(0, 255, 102, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        /* ========== DASHBOARD ========== */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: var(--dark-secondary);
+            border-right: 1px solid #333333;
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(0, 255, 102, 0.1);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .header {
+            background: var(--dark-secondary);
+            padding: 20px 30px;
+            border-bottom: 1px solid #333333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-white);
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 255, 102, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--dark-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            border-left: 3px solid var(--primary);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        .card {
+            background: var(--dark-secondary);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: rgba(0, 255, 102, 0.05);
+            padding: 12px;
+            text-align: left;
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom: 1px solid #333333;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #333333;
+            color: var(--text-light);
+        }
+
+        tr:hover {
+            background: rgba(0, 255, 102, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background: rgba(0, 255, 102, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .badge-inactive {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            border: 1px solid #ff3366;
+        }
+
+        .btn-logout {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            padding: 8px 16px;
+            border: 1px solid #ff3366;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #ff3366;
+            color: #000000;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+                padding: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== AUTENTICAÇÃO ========== -->
+<div id="authScreen" class="auth-container">
+    <div class="auth-left">
+        <div class="auth-branding">
+            <div class="auth-logo">◆ ONYX</div>
+            <div class="auth-tagline">CRM Profissional com IA</div>
+            <div style="margin-top: 50px; text-align: left; color: var(--text-light);">
+                <div style="margin-bottom: 20px;">
+                    <div style="color: var(--primary); margin-bottom: 5px;">✓ Gestão de Clientes</div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="color: var(--primary); margin-bottom: 5px;">✓ Dashboard Inteligente</div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="color: var(--primary); margin-bottom: 5px;">✓ Recuperação de Senha</div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="color: var(--primary); margin-bottom: 5px;">✓ Dois Níveis de Acesso</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-right">
+        <div class="form-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchAuthTab('register')">Cadastro</button>
+                <button class="tab-btn" onclick="switchAuthTab('reset')">Recuperar</button>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="loginTab" style="display: block;">
+                <div class="form-title">Bem-vindo</div>
+                <div class="form-subtitle">Acesse sua conta</div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                    <div id="loginError" class="message error"></div>
+                </form>
+            </div>
+
+            <!-- CADASTRO -->
+            <div id="registerTab" style="display: none;">
+                <div class="form-title">Criar Conta</div>
+                <div class="form-subtitle">Junte-se a nós</div>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Usuário</label>
+                        <select id="userType" onchange="updateMasterField()">
+                            <option value="">Selecione...</option>
+                            <option value="cliente">Cliente</option>
+                            <option value="master">Master (Admin)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="masterCodeField" style="display: none;">
+                        <label>Código de Master</label>
+                        <input type="text" id="masterCode">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                    <div id="registerError" class="message error"></div>
+                </form>
+            </div>
+
+            <!-- RECUPERAR SENHA -->
+            <div id="resetTab" style="display: none;">
+                <div class="form-title">Recuperar Senha</div>
+                <div class="form-subtitle">Informe seu email</div>
+                <form onsubmit="handleReset(event)">
+                    <div class="form-group">
+                        <label>Email Cadastrado</label>
+                        <input type="email" id="resetEmail" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar Link</button>
+                    <div id="resetError" class="message error"></div>
+                    <div id="resetSuccess" class="message success"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div id="dashboardScreen" style="display: none;">
+    <div class="sidebar">
+        <div class="sidebar-logo">◆ ONYX</div>
+        <div class="nav-item active" onclick="switchDashboardTab('home')">📊 Dashboard</div>
+        <div class="nav-item" onclick="switchDashboardTab('clientes')">👥 Clientes</div>
+        <div class="nav-item" onclick="switchDashboardTab('perfil')">⚙️ Meu Perfil</div>
+        <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #333;">
+            <button onclick="handleLogout()" class="btn-logout">🚪 Sair</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="header-title" id="pageTitle">Dashboard</div>
+            <div class="header-user">
+                <div class="user-avatar" id="userInitial">U</div>
+                <div>
+                    <div style="color: var(--text-white); font-weight: 600;" id="userName">Usuário</div>
+                    <div style="color: var(--text-light); font-size: 12px;" id="userType">cliente</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- HOME TAB -->
+            <div id="homeTab">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Clientes</div>
+                        <div class="stat-value" id="totalClientes">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Clientes Ativos</div>
+                        <div class="stat-value" id="clientesAtivos">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Últimas 24h</div>
+                        <div class="stat-value" id="ultimasConversas">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Taxa de Conversão</div>
+                        <div class="stat-value" id="taxaConversao">0%</div>
+                    </div>
+                </div>
+
+                <div class="card" id="masterStatsCard" style="display: none;">
+                    <h2>Gerenciar Clientes</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <input type="text" id="novoClienteNome" placeholder="Nome do Cliente" style="background: #1a1a1a; border: 1px solid #333; padding: 10px; border-radius: 6px; color: white;">
+                        <input type="email" id="novoClienteEmail" placeholder="Email" style="background: #1a1a1a; border: 1px solid #333; padding: 10px; border-radius: 6px; color: white;">
+                    </div>
+                    <button class="btn btn-primary" onclick="adicionarCliente()">➕ Adicionar Cliente</button>
+                    <div id="clientError" class="message error"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Clientes Recentes</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Data Cadastro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientesTable">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 20px;">Nenhum cliente ainda</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CLIENTES TAB -->
+            <div id="clientesTab" style="display: none;">
+                <div class="card">
+                    <h2>Meus Dados</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div style="color: var(--text-light); font-size: 12px;">Nome Completo</div>
+                            <div style="color: var(--text-white); font-size: 18px; margin-top: 5px;" id="displayNome">-</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-light); font-size: 12px;">Email</div>
+                            <div style="color: var(--text-white); font-size: 18px; margin-top: 5px;" id="displayEmail">-</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-light); font-size: 12px;">Tipo de Usuário</div>
+                            <div style="color: var(--primary); font-size: 18px; margin-top: 5px;" id="displayTipoUsuario">-</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-light); font-size: 12px;">Status</div>
+                            <div style="color: var(--primary); font-size: 18px; margin-top: 5px;" id="displayStatus">Ativo</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERFIL TAB -->
+            <div id="perfilTab" style="display: none;">
+                <div class="card">
+                    <h2>Configurações de Segurança</h2>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Altere sua senha regularmente para manter sua conta segura.</p>
+                    <form onsubmit="mudarSenha(event)">
+                        <div class="form-group">
+                            <label>Senha Atual</label>
+                            <input type="password" id="senhaAtual" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nova Senha</label>
+                            <input type="password" id="novaSenha" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: auto;">Atualizar Senha</button>
+                        <div id="senhaError" class="message error"></div>
+                        <div id="senhaSucesso" class="message success"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== ARMAZENAMENTO LOCAL (SEM FIREBASE) ==========
+    const DB = {
+        users: [],
+        clientes: [],
+
+        loadFromStorage() {
+            const saved = localStorage.getItem('onyxCRM');
+            if (saved) {
+                const data = JSON.parse(saved);
+                this.users = data.users || [];
+                this.clientes = data.clientes || [];
+            }
+        },
+
+        saveToStorage() {
+            localStorage.setItem('onyxCRM', JSON.stringify({
+                users: this.users,
+                clientes: this.clientes
+            }));
+        },
+
+        findUser(email) {
+            return this.users.find(u => u.email === email);
+        },
+
+        addUser(user) {
+            this.users.push(user);
+            this.saveToStorage();
+        },
+
+        addCliente(cliente) {
+            this.clientes.push(cliente);
+            this.saveToStorage();
+        },
+
+        getClientesByMaster(masterEmail) {
+            return this.clientes.filter(c => c.master === masterEmail);
+        }
+    };
+
+    let currentUser = null;
+
+    // ========== AUTENTICAÇÃO ==========
+    DB.loadFromStorage();
+
+    function switchAuthTab(tab) {
+        document.querySelectorAll('[id$="Tab"]').forEach(el => el.style.display = 'none');
+        document.getElementById(tab + 'Tab').style.display = 'block';
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    function updateMasterField() {
+        const field = document.getElementById('masterCodeField');
+        field.style.display = document.getElementById('userType').value === 'master' ? 'block' : 'none';
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const errorDiv = document.getElementById('loginError');
+
+        const user = DB.findUser(email);
+        if (!user || user.password !== password) {
+            errorDiv.textContent = '❌ Email ou senha inválidos';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        currentUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        showDashboard();
+    }
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('registerName').value;
+        const email = document.getElementById('registerEmail').value;
+        const password = document.getElementById('registerPassword').value;
+        const type = document.getElementById('userType').value;
+        const masterCode = document.getElementById('masterCode').value;
+        const errorDiv = document.getElementById('registerError');
+
+        if (!type) {
+            errorDiv.textContent = '❌ Selecione o tipo de usuário';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        if (DB.findUser(email)) {
+            errorDiv.textContent = '❌ Este email já está cadastrado';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        if (type === 'master' && masterCode !== 'ONYX2024') {
+            errorDiv.textContent = '❌ Código de Master inválido';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        const user = {
+            id: Date.now(),
+            name,
+            email,
+            password,
+            type,
+            createdAt: new Date().toLocaleDateString('pt-BR')
+        };
+
+        DB.addUser(user);
+        errorDiv.textContent = '';
+        errorDiv.classList.remove('show');
+        alert('✅ Conta criada! Faça login agora.');
+        document.getElementById('registerTab').style.display = 'none';
+        document.getElementById('loginTab').style.display = 'block';
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.querySelectorAll('.tab-btn')[1].classList.remove('active');
+    }
+
+    function handleReset(e) {
+        e.preventDefault();
+        const email = document.getElementById('resetEmail').value;
+        const user = DB.findUser(email);
+        const errorDiv = document.getElementById('resetError');
+        const successDiv = document.getElementById('resetSuccess');
+
+        if (!user) {
+            errorDiv.textContent = '❌ Email não encontrado';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        errorDiv.classList.remove('show');
+        successDiv.textContent = `✅ Link enviado para ${email}. Verifique seu email.`;
+        successDiv.classList.add('show');
+        document.getElementById('resetEmail').value = '';
+    }
+
+    // ========== DASHBOARD ==========
+    function showDashboard() {
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+
+        const masterCard = document.getElementById('masterStatsCard');
+        if (currentUser.type === 'master') {
+            masterCard.style.display = 'block';
+        }
+
+        updateDashboard();
+    }
+
+    function updateDashboard() {
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userType').textContent = currentUser.type === 'master' ? 'Administrador' : 'Cliente';
+        document.getElementById('userInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('displayNome').textContent = currentUser.name;
+        document.getElementById('displayEmail').textContent = currentUser.email;
+        document.getElementById('displayTipoUsuario').textContent = currentUser.type === 'master' ? 'Master (Admin)' : 'Cliente';
+
+        if (currentUser.type === 'master') {
+            const clientes = DB.getClientesByMaster(currentUser.email);
+            document.getElementById('totalClientes').textContent = clientes.length;
+            document.getElementById('clientesAtivos').textContent = clientes.filter(c => c.status === 'ativo').length;
+            renderizarClientes(clientes);
+        } else {
+            document.getElementById('totalClientes').textContent = '1';
+            document.getElementById('clientesAtivos').textContent = '1';
+        }
+    }
+
+    function adicionarCliente() {
+        const nome = document.getElementById('novoClienteNome').value;
+        const email = document.getElementById('novoClienteEmail').value;
+        const errorDiv = document.getElementById('clientError');
+
+        if (!nome || !email) {
+            errorDiv.textContent = '❌ Preencha todos os campos';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        const cliente = {
+            id: Date.now(),
+            nome,
+            email,
+            master: currentUser.email,
+            status: 'ativo',
+            createdAt: new Date().toLocaleDateString('pt-BR')
+        };
+
+        DB.addCliente(cliente);
+        errorDiv.classList.remove('show');
+        alert('✅ Cliente adicionado com sucesso!');
+        document.getElementById('novoClienteNome').value = '';
+        document.getElementById('novoClienteEmail').value = '';
+        updateDashboard();
+    }
+
+    function renderizarClientes(clientes) {
+        const tbody = document.getElementById('clientesTable');
+        if (clientes.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px;">Nenhum cliente</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = clientes.map(c => `
+            <tr>
+                <td>${c.nome}</td>
+                <td>${c.email}</td>
+                <td><span class="badge badge-active">✓ ${c.status}</span></td>
+                <td>${c.createdAt}</td>
+            </tr>
+        `).join('');
+    }
+
+    function switchDashboardTab(tab) {
+        document.querySelectorAll('[id$="Tab"]').forEach(el => {
+            if (el.id !== 'loginTab' && el.id !== 'registerTab' && el.id !== 'resetTab') {
+                el.style.display = 'none';
+            }
+        });
+        document.getElementById(tab + 'Tab').style.display = 'block';
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        event.target.classList.add('active');
+
+        const titles = {
+            home: 'Dashboard',
+            clientes: 'Meus Dados',
+            perfil: 'Configurações'
+        };
+        document.getElementById('pageTitle').textContent = titles[tab];
+    }
+
+    function mudarSenha(e) {
+        e.preventDefault();
+        const senhaAtual = document.getElementById('senhaAtual').value;
+        const novaSenha = document.getElementById('novaSenha').value;
+        const errorDiv = document.getElementById('senhaError');
+        const sucessoDiv = document.getElementById('senhaSucesso');
+
+        if (senhaAtual !== currentUser.password) {
+            errorDiv.textContent = '❌ Senha atual incorreta';
+            errorDiv.classList.add('show');
+            return;
+        }
+
+        currentUser.password = novaSenha;
+        const idx = DB.users.findIndex(u => u.id === currentUser.id);
+        if (idx !== -1) DB.users[idx].password = novaSenha;
+        DB.saveToStorage();
+
+        errorDiv.classList.remove('show');
+        sucessoDiv.textContent = '✅ Senha alterada com sucesso!';
+        sucessoDiv.classList.add('show');
+        document.getElementById('senhaAtual').value = '';
+        document.getElementById('novaSenha').value = '';
+
+        setTimeout(() => sucessoDiv.classList.remove('show'), 3000);
+    }
+
+    function handleLogout() {
+        localStorage.removeItem('currentUser');
+        currentUser = null;
+        location.reload();
+    }
+
+    // Verificar login ao carregar
+    if (localStorage.getItem('currentUser')) {
+        currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        showDashboard();
+    }
+</script>
+
+</body>
+</html>
