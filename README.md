@@ -257,3 +257,6 @@ Você tem um **CRM Profissional** que:
 - 💪 Escala com seu negócio (Firebase serverless)
 
 **Boa sorte e bom negócio!** 🎯
+
+
+<!-- Deployment Trigger for Vercel -->
